@@ -6,6 +6,9 @@ FONT=os.path.join(ROOT,'NanumSquareNeo-bRg.ttf')
 _f=ImageFont.truetype(FONT,15)
 G=open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'glyphs.bin'),'rb').read()
 _cache={}
+_nd=_f.getmask('\uffff');_nd=(_nd.size,bytes(_nd))   # .notdef box
+def has(ch):
+    m=_f.getmask(ch);return (m.size,bytes(m))!=_nd
 # punctuation that should sit low/left like the original
 def render(ch):
     if ch in _cache: return _cache[ch]

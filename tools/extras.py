@@ -11,6 +11,11 @@ def apply(get,img,errors):
     mp=json.load(open('loadmap.json'))
     kload.patch(get('DAT/SAVE.BIN'),mp,box=True)
     kload.patch(get('DAT/LOAD.BIN'),mp,box=False)
+    # default message mode: TITLE.BIN sets 0x06004004=1 (voice = names only, no text) on
+    # every boot; make it 0 (text; voicetext.py also plays the voice there)
+    ti=get('PRG/TITLE.BIN')
+    if ti[0x898:0x89c]!=bytes.fromhex('e3012131'): errors.append('TITLE.BIN: message-mode default not found')
+    else: ti[0x899]=0
     # text mode: also play voice
     import voicetext
     for e in img.dir_entries():

@@ -1,10 +1,10 @@
 import subprocess,sys,os
 from PIL import Image
-EXE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'gverify.exe')
+EXE=os.path.join(os.path.dirname(os.path.abspath(__file__)),os.environ.get('GV','gverify.exe'))
 class Emu:
     def __init__(s,cue,bup=None):
         a=[EXE,cue]+([bup] if bup else [])
-        s.p=subprocess.Popen(a,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,creationflags=0x08000000)
+        s.p=subprocess.Popen(a,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open('shots/emu'+os.environ.get('PORT','')+'.err','w'),text=True,creationflags=0x08000000)
         s.wait('READY')
     def wait(s,tok):
         while True:

@@ -1,11 +1,11 @@
 {
- "version": "v1.3",
- "date": "2026-11-08",
+ "version": "v1.4",
+ "date": "2026-12-22",
  "game": "Bakuretsu Hunter (Japan) / T-22402G V1.002 / Sega Saturn (CD, BIN/CUE 2트랙: 데이터 MODE1/2352 + 음악)",
- "asset": "BakuretsuHunter_SS_KO_v1.3.xdelta",
+ "asset": "BakuretsuHunter_SS_KO_v1.4.xdelta",
  "asset_target": "Track 1 BIN only (Track 2 unchanged)",
- "asset_size": 786849,
- "asset_sha256": "d4633b2e334484b76eb220d9fdc10bfc6e5344e2b1cb584ca024127adb03ba87",
+ "asset_size": 786722,
+ "asset_sha256": "38b4e6be5eb128739f7fa985248f3bddf11de57c3ab4dde169c88a456c6b700b",
  "xdelta_options": "xdelta3 -e -0 -S none -A (no compression, no secondary compression, no application header)",
  "source_bin_size": 386640576,
  "source_bin_md5": "2ae2063dc74a2c4451d555820f940c60",
@@ -14,7 +14,7 @@
  "track2_bin_size": 1764000,
  "track2_bin_md5": "e9b72983c72cbeb7aa0d58bfacc10e1d",
  "output_bin_size": 386640576,
- "output_bin_md5": "e3193d957d2c23bb2a3e21c5d9409ffc",
- "output_bin_sha1": "65bfa178a30afae2e4c0fb8ad23821b60ca69a81",
- "output_bin_sha256": "c679cf67bbec6fa1f220268562cd4a5639281722b1bb96e9332ac82eea94dc6d"
+ "output_bin_md5": "3fcef1c184a7d323c45ced25e2c8e7bd",
+ "output_bin_sha1": "9c3d16a70e20f82e23896220b32df86aa0df003a",
+ "output_bin_sha256": "6dfc4385ac06e813d0ec4ef4dcb4f8ef56f42a49db908ae2cb03d6d9634309e5"
 }

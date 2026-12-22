@@ -57,6 +57,8 @@ def build(out_bin,only=None,report=None):
         ko=json.load(open(kp,encoding='utf-8'))
         if ja and len(ko)!=len(ja[base]): errors.append(f'{base}: message count {len(ko)}!={len(ja[base])}');continue
         gs=glyphset(ko)
+        for t in gs:
+            if len(t)==1 and not kfont.has(t): errors.append(f'{base}: glyph not in font: {t!r}')
         idx={t:i+1 for i,t in enumerate(gs)}
         N=len(gs)+1
         if N>384: errors.append(f'{base}: too many glyphs {N}')

@@ -1,4 +1,5 @@
 #include <ymir/sys/saturn.hpp>
+#include <cstdlib>
 #include <ymir/media/loader/loader.hpp>
 #include <fstream>
 #include <iostream>
@@ -18,6 +19,7 @@ struct Hist:debug::ISH2Tracer {sh2::SH2* cpu;std::unordered_map<uint32,uint64> c
 static void dumprange(Saturn* s,const std::string& n,uint32 a,uint32 len){std::ofstream o(n,std::ios::binary);auto& p=s->masterSH2.GetProbe();for(uint32 i=0;i<len;i++){char b=p.MemPeekByte(a+i,true);o.write(&b,1);}}
 int main(int argc,char**argv){
  auto s=std::make_unique<Saturn>();
+ if(std::getenv("SH2CACHE"))s->EnableSH2CacheEmulation(true); // SH2CACHE=1: emulate SH-2 caches
  std::array<uint8,sys::kIPLSize> bios; std::ifstream("D:/ss/Sega Saturn BIOS Pack/Sega Saturn BIOS v1.01 (JAP).bin",std::ios::binary).read((char*)bios.data(),bios.size()); s->LoadIPL(bios);
  if(argc>2){std::error_code ec;s->LoadInternalBackupMemoryImage(argv[2],true,ec);}
  smpc::PersistentSMPCData pd;pd.STE=true;s->SMPC.LoadPersistentData(pd);
@@ -27,7 +29,7 @@ int main(int argc,char**argv){
  media::Disc disc;if(!media::LoadDisc(argv[1],disc,false,[](media::MessageType,std::string msg){std::cerr<<msg<<std::endl;}))return 2;
  s->LoadDisc(std::move(disc));s->AutodetectRegion();s->CloseTray();s->Reset(true);
  Hist hist;hist.cpu=&s->masterSH2;std::map<std::string,std::unique_ptr<savestate::SaveState>> states;
- std::cout<<"READY"<<std::endl;std::string cmd;unsigned long long frames=0;
+ std::cerr<<"cache="<<s->IsSH2CacheEmulationEnabled()<<std::endl;std::cout<<"READY"<<std::endl;std::string cmd;unsigned long long frames=0;
  while(std::cin>>cmd){if(cmd=="run"){int n,mask;std::cin>>n>>mask;buttons=uint16(~mask);for(int i=0;i<n;i++){s->RunFrame();frames++;}std::cout<<"FRAME "<<frames<<std::endl;}
  else if(cmd=="shot"){std::string name;std::cin>>name;std::ofstream o(name,std::ios::binary);o<<"P6\n"<<w<<" "<<h<<"\n255\n";for(auto p:pixels){char rgb[]={char(p),char(p>>8),char(p>>16)};o.write(rgb,3);}std::cout<<"SHOT "<<name<<" "<<w<<"x"<<h<<std::endl;}
  else if(cmd=="hist"){int on;std::cin>>on;if(on)hist.c.clear();s->masterSH2.UseTracer(on?&hist:nullptr);s->EnableDebugTracing(on);std::cout<<"HIST "<<on<<std::endl;}
